@@ -14,24 +14,28 @@ export let client: Client | null = null;
 // me when i use you for parts and sink my teeth into you
 
 export default function App() {
-	const tokenPromise = tbForage.get<string>("token");
-	const homeserverPromise = tbForage.get<Homeserver>("homeserver");
-	const keyPairPromise = tbForage
-		.get<KeyPair>("keyPair")
-		.then((keyPair) => {
-			if (keyPair) return keyPair;
+	const tokenPromise = useMemo(() => tbForage.get<string>("token"), []);
+	const homeserverPromise = useMemo(() => tbForage.get<Homeserver>("homeserver"), []);
+	const keyPairPromise = useMemo(
+		() =>
+			tbForage
+				.get<KeyPair>("keyPair")
+				.then((keyPair) => {
+					if (keyPair) return keyPair;
 
-			console.log("Generating key pair...");
+					console.log("Generating key pair...");
 
-			return generateKeyPair("username");
-		})
-		.then(async (keyPair) => {
-			console.log("Saving key pair...");
+					return generateKeyPair("username");
+				})
+				.then(async (keyPair) => {
+					console.log("Saving key pair...");
 
-			await tbForage.set("keyPair", keyPair);
+					await tbForage.set("keyPair", keyPair);
 
-			return keyPair;
-		});
+					return keyPair;
+				}),
+		[],
+	);
 
 	return (
 		<>

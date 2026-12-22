@@ -23,6 +23,17 @@ export function isHomeserver(server: unknown): server is Homeserver {
 	);
 }
 
+export type ErrorResponse = {
+	success: false;
+	message: string;
+	code: number;
+};
+
+export type ClientOptions<A extends boolean = true> = {
+	baseURL: BaseUrl;
+	token: A extends true ? string : undefined;
+};
+
 export interface ClientEvents {
 	ready: () => void;
 	ping: (int: number) => void;
