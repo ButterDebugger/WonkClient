@@ -18,13 +18,10 @@ export function getChatsView(): ViewWrapper {
 
 				<div class="right">
 					<div class="ic-small-container">
-						<span
-							id="start-convo-btn"
-							class="ic-small ic-plus"
-						></span>
+						<span id="start-convo-btn" class="ic-small ic-plus"></span>
 					</div>
 				</div>
-			</div>`
+			</div>`,
 		),
 		content: dom(
 			html`<div class="content no-select">
@@ -40,7 +37,7 @@ export function getChatsView(): ViewWrapper {
 					<span class="ic-text-size ic-at"></span>
 					<span>Applesauce</span>
 				</div>
-			</div>`
+			</div>`,
 		),
 		footer: dom(html`<div class="footer hidden"></div>`),
 		switchAction: () => {
@@ -53,9 +50,9 @@ export function getChatsView(): ViewWrapper {
 				() => {
 					switchView(getChatsView());
 				},
-				"Home"
+				"Home",
 			);
-		}
+		},
 	};
 
 	// Save and return the view

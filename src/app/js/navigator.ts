@@ -5,10 +5,10 @@ import { getChatsView } from "./views/chats.ts";
 import { getYouView } from "./views/you.ts";
 import { appendBreadcrumb } from "./breadcrumbs.ts";
 
-const navExploreBtn = <HTMLElement>document.getElementById("nav-explore");
-const navRoomsBtn = <HTMLElement>document.getElementById("nav-rooms");
-const navChatsBtn = <HTMLElement>document.getElementById("nav-chats");
-const navYouBtn = <HTMLElement>document.getElementById("nav-you");
+const navExploreBtn = document.getElementById("nav-explore");
+const navRoomsBtn = document.getElementById("nav-rooms");
+const navChatsBtn = document.getElementById("nav-chats");
+const navYouBtn = document.getElementById("nav-you");
 
 // Set the default breadcrumbs
 appendBreadcrumb("Home", () => {
@@ -19,7 +19,7 @@ appendBreadcrumb("Home", () => {
 switchView(getExploreView());
 
 // Add navbar view switch handlers
-navExploreBtn.addEventListener("click", () => {
+navExploreBtn?.addEventListener("click", () => {
 	// Switch to the explore view
 	switchView(getExploreView());
 
@@ -29,10 +29,10 @@ navExploreBtn.addEventListener("click", () => {
 		() => {
 			switchView(getExploreView());
 		},
-		"Home"
+		"Home",
 	);
 });
-navRoomsBtn.addEventListener("click", () => {
+navRoomsBtn?.addEventListener("click", () => {
 	// Switch to the rooms view
 	switchView(getRoomsView());
 
@@ -42,10 +42,10 @@ navRoomsBtn.addEventListener("click", () => {
 		() => {
 			switchView(getRoomsView());
 		},
-		"Home"
+		"Home",
 	);
 });
-navChatsBtn.addEventListener("click", () => {
+navChatsBtn?.addEventListener("click", () => {
 	// Switch to the chats view
 	switchView(getChatsView());
 
@@ -55,10 +55,10 @@ navChatsBtn.addEventListener("click", () => {
 		() => {
 			switchView(getChatsView());
 		},
-		"Home"
+		"Home",
 	);
 });
-navYouBtn.addEventListener("click", () => {
+navYouBtn?.addEventListener("click", () => {
 	// Switch to the you view
 	switchView(getYouView());
 
@@ -68,16 +68,15 @@ navYouBtn.addEventListener("click", () => {
 		() => {
 			switchView(getYouView());
 		},
-		"Home"
+		"Home",
 	);
 });
 
 export function switchNav(drawerName: "chats" | "rooms" | "explore" | "you") {
-	const addOrRemove = (name: string) =>
-		drawerName === name ? "add" : "remove";
+	const addOrRemove = (name: string) => (drawerName === name ? "add" : "remove");
 
-	navChatsBtn.classList[addOrRemove("chats")]("active");
-	navRoomsBtn.classList[addOrRemove("rooms")]("active");
-	navExploreBtn.classList[addOrRemove("explore")]("active");
-	navYouBtn.classList[addOrRemove("you")]("active");
+	if (navChatsBtn !== null) navChatsBtn.classList[addOrRemove("chats")]("active");
+	if (navRoomsBtn !== null) navRoomsBtn.classList[addOrRemove("rooms")]("active");
+	if (navExploreBtn !== null) navExploreBtn.classList[addOrRemove("explore")]("active");
+	if (navYouBtn !== null) navYouBtn.classList[addOrRemove("you")]("active");
 }
