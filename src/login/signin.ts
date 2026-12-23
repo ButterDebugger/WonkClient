@@ -3,13 +3,9 @@ import axios from "axios";
 import { isHomeserver, locateHomeserver } from "../lib/client.ts";
 import * as tbForage from "../tbForage.ts";
 
-const errorMessageEle = <HTMLHeadingElement>(
-	document.getElementById("error-message")
-);
+const errorMessageEle = <HTMLHeadingElement>document.getElementById("error-message");
 const homeserverEle = <HTMLInputElement>document.getElementById("homeserver");
-const homeserverLabelEle = <HTMLLabelElement>(
-	document.querySelector("label[for=homeserver]")
-);
+const homeserverLabelEle = <HTMLLabelElement>document.querySelector("label[for=homeserver]");
 const authBtn = <HTMLButtonElement>document.getElementById("auth-btn");
 const continueBtn = <HTMLButtonElement>document.getElementById("continue-btn");
 const logoutBtn = <HTMLButtonElement>document.getElementById("logout-btn");
@@ -26,7 +22,7 @@ tippy([homeserverEle, homeserverLabelEle], {
 	content:
 		'<p style="text-align: center; margin: 0px;">The server you will be connected to<br>(also where your data will be stored)</p>',
 	allowHTML: true,
-	delay: [500, 0]
+	delay: [500, 0],
 });
 
 /** @returns The array of bytes converted to base64url */
@@ -38,11 +34,7 @@ function encodeBase64Url(arr: Uint8Array) {
 	}
 
 	// Convert the string to base64url
-	return window
-		.btoa(str)
-		.replace(/\+/g, "-")
-		.replace(/\//g, "_")
-		.replace(/=/g, "");
+	return window.btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
 
 /** @returns A random base64url encoded string */
@@ -112,7 +104,7 @@ authBtn.addEventListener("click", async () => {
 	const params = new URLSearchParams({
 		callback: `${location.origin}${location.pathname}`,
 		state: state,
-		challenge: challenge
+		challenge: challenge,
 	});
 
 	location.href = `${homeserver.baseUrl.http}/auth/login/?${params}`;
@@ -154,7 +146,7 @@ async function access() {
 	axios
 		.post(`${homeserver.baseUrl.http}/auth/token`, {
 			verifier: verifier,
-			code: code
+			code: code,
 		})
 		.then(async (res) => {
 			const { token } = res.data;
@@ -182,12 +174,12 @@ async function whoAmI() {
 		method: "GET",
 		url: `${homeserver.baseUrl.http}/me/info`,
 		headers: {
-			Authorization: `Bearer ${token}`
-		}
+			Authorization: `Bearer ${token}`,
+		},
 	})
 		.then(async (res) => {
 			const {
-				you: { username }
+				you: { username },
 			} = res.data;
 
 			await tbForage.set("username", username);

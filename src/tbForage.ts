@@ -23,7 +23,7 @@ export async function get(key: string): Promise<unknown | null> {
 		if (typeof value !== "string") return null;
 
 		// Return the decoded value
-		return decode(toUint8Array(value));
+		return decode(toUint8Array(value) as Uint8Array<ArrayBuffer>);
 	} catch (err) {
 		console.error(err);
 	}

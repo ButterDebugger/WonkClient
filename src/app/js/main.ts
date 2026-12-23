@@ -5,12 +5,12 @@ import {
 	generateKeyPair,
 	errorCodes,
 	ClientError,
-	Homeserver
+	type Homeserver,
 } from "../../lib/client.ts";
 import type { MessageOptions } from "../../lib/roomManager.ts";
 import { appendMessage } from "./views/room.ts";
 import { updateRoomsTabs } from "./views/rooms.ts";
-import { KeyPair } from "../../lib/cryption.ts";
+import type { KeyPair } from "../../lib/cryption.ts";
 
 // NOTE: all of these values can be null but are caught by the /login/ redirect
 const _username = <string>await tbForage.get("username");
@@ -20,12 +20,7 @@ const homeserver = <Homeserver>await tbForage.get("homeserver");
 
 console.log(_username, " : ", token, " : ", keyPair, " : ", homeserver);
 
-if (
-	_username === null ||
-	token === null ||
-	keyPair === null ||
-	homeserver === null
-) {
+if (_username === null || token === null || keyPair === null || homeserver === null) {
 	location.href = "/login/";
 }
 
@@ -41,7 +36,7 @@ export const client = (await Client.login(
 	token,
 	keyPair.publicKey,
 	keyPair.privateKey,
-	homeserver?.baseUrl
+	homeserver?.baseUrl,
 ).catch((err) => {
 	console.error(err);
 

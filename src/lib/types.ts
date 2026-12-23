@@ -1,14 +1,12 @@
 import { RoomMessage } from "./client.ts";
-import { UserData } from "./dataStream.ts";
+import type { UserData } from "./dataStream.ts";
 
 export interface BaseUrl {
 	http: string;
 	ws: string;
 }
 export function isBaseUrl(url: unknown): url is BaseUrl {
-	return (
-		typeof url === "object" && url !== null && "http" in url && "ws" in url
-	);
+	return typeof url === "object" && url !== null && "http" in url && "ws" in url;
 }
 
 export interface Homeserver {
