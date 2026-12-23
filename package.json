@@ -3,10 +3,10 @@
 	"version": "1.1.0",
 	"description": "wonk chat frontend",
 	"type": "module",
+	"private": true,
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build --emptyOutDir",
-		"start": "vite build --emptyOutDir && node server.js",
 		"preview": "vite preview"
 	},
 	"author": "ButterDebugger",
@@ -17,10 +17,8 @@
 		"@debutter/trufflebyte": "npm:@jsr/debutter__trufflebyte@^1.4.1",
 		"@fortawesome/fontawesome-free": "^6.6.0",
 		"axios": "^1.13.2",
-		"cors": "^2.8.5",
 		"dompurify": "^3.3.1",
 		"eventemitter3": "^5.0.1",
-		"express": "^4.22.1",
 		"localforage": "^1.10.0",
 		"marked": "^15.0.12",
 		"moment": "^2.30.1",
